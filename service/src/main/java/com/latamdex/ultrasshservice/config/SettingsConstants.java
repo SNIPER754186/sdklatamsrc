@@ -67,7 +67,15 @@ public interface SettingsConstants
 
 	public static final String
 	PAYLOAD_DEFAULT = "CONNECT [host_port] [protocol][crlf][crlf]",
-	CUSTOM_SNI = "sslSNI";
+	CUSTOM_SNI = "sslSNI",
+	UDP_SERVER = "udpserver",
+	UDP_AUTH = "udpauth",
+	UDP_OBFS = "udpobfs",
+	UDP_DOWN = "udpdown",
+	UDP_UP = "udpup",
+	RECONNECT_UDP = "reconectarudp",
+	UDP_BUFFER = "udpbuffer",
+	V2RAY_JSON = "v2rayjson";
 
 	// Tunnel Type
 	public static final String
@@ -75,14 +83,14 @@ public interface SettingsConstants
 	TUNNEL_TYPE_SSH_DIRECT = "sshDirect",
 	TUNNEL_TYPE_SSH_PROXY = "sshProxy",
 	TUNNEL_TYPE_SSH_SSLTUNNEL = "sshSslTunnel";
-	;
 
 	public static final int
 			bTUNNEL_TYPE_SSH_DIRECT = 1,
 			bTUNNEL_TYPE_SSH_PROXY = 2,
 			bTUNNEL_TYPE_SSH_SSL = 3,
 			bTUNNEL_TYPE_PAY_SSL = 4,
-			bTUNNEL_TYPE_SSL_RP = 5,
-			bTUNNEL_TYPE_SLOWDNS = 6
-					;
+			bTUNNEL_TYPE_SLOWDNS = 5,
+			bTUNNEL_TYPE_UDP = 6,
+			bTUNNEL_TYPE_V2RAY = 7,
+			bTUNNEL_TYPE_SSL_RP = 8;
 }

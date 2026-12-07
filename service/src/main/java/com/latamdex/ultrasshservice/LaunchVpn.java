@@ -36,6 +36,7 @@ public class LaunchVpn extends AppCompatActivity
 	private static final int START_VPN_PROFILE = 70;
 	
 	private Settings mConfig;
+	private SharedPreferences prefs;
 	private String mTransientAuthPW;
 	private boolean mhideLog = false;
 	private boolean isMostrarSenha = false;
@@ -48,6 +49,7 @@ public class LaunchVpn extends AppCompatActivity
         setContentView(R.layout.launchvpn);
 		
 		mConfig = new Settings(this);
+		prefs = mConfig.getPrefsPrivate();
 		
 		toastutil = new ToastUtil(this);
 
@@ -178,7 +180,7 @@ public class LaunchVpn extends AppCompatActivity
 					finish();
 				}
 				else if (prefs.getInt(Settings.TUNNELTYPE_KEY, Settings.bTUNNEL_TYPE_SSH_DIRECT) == Settings.bTUNNEL_TYPE_SSH_PROXY &&
-						(mConfig.getPrivString(Settings.PROXY_IP_KEY).isEmpty() || mConfig.getPrivString(Settings.PROXY_PORTA_KEY).isEmpty())) {
+						(mConfig.getPrivString(Settings.PROXY_IP_KEY).isEmpty() && !ismodeudp() && !isv2raymode() || mConfig.getPrivString(Settings.PROXY_PORTA_KEY).isEmpty()) && !ismodeudp() && !isv2raymode()) {
 					SkStatus.updateStateString("USER_VPN_PASSWORD_CANCELLED", "", R.string.state_user_vpn_password_cancelled,
 						ConnectionStatus.LEVEL_NOTCONNECTED);
 
@@ -196,7 +198,7 @@ public class LaunchVpn extends AppCompatActivity
 
 					finish();
 				}
-				else if (mConfig.getPrivString(Settings.SERVIDOR_KEY).isEmpty() || mConfig.getPrivString(Settings.SERVIDOR_PORTA_KEY).isEmpty()) {
+				else if (mConfig.getPrivString(Settings.SERVIDOR_KEY).isEmpty() && !ismodeudp() && !isv2raymode() || mConfig.getPrivString(Settings.SERVIDOR_PORTA_KEY).isEmpty() && !ismodeudp() && !isv2raymode()) {
 					SkStatus.updateStateString("USER_VPN_PASSWORD_CANCELLED", "", R.string.state_user_vpn_password_cancelled,
 						ConnectionStatus.LEVEL_NOTCONNECTED);
 					
@@ -221,8 +223,8 @@ public class LaunchVpn extends AppCompatActivity
 
 					finish();
 				}
-            	else if (mConfig.getPrivString(Settings.USUARIO_KEY).isEmpty() || (mConfig.getPrivString(Settings.SENHA_KEY).isEmpty() &&
-						(mTransientAuthPW == null || mTransientAuthPW.isEmpty()))) {
+            	else if (mConfig.getPrivString(Settings.USUARIO_KEY).isEmpty() && !ismodeudp() && !isv2raymode() || (mConfig.getPrivString(Settings.SENHA_KEY).isEmpty() &&
+						(mTransientAuthPW == null || mTransientAuthPW.isEmpty())) && !ismodeudp() && !isv2raymode()) {
                     SkStatus.updateStateString("USER_VPN_PASSWORD", "", R.string.state_user_vpn_password,
 						ConnectionStatus.LEVEL_WAITING_FOR_USER_INPUT);
                     
@@ -271,4 +273,11 @@ public class LaunchVpn extends AppCompatActivity
         }
     }
 	
+	private boolean ismodeudp() {
+		return prefs.getInt(Settings.TUNNELTYPE_KEY, 0) == Settings.bTUNNEL_TYPE_UDP;
+	}
+
+	private boolean isv2raymode() {
+		return prefs.getInt(Settings.TUNNELTYPE_KEY, 0) == Settings.bTUNNEL_TYPE_V2RAY;
+	}
 }
