@@ -43,7 +43,7 @@ dependencies {
     implementation 'com.github.kimchangyoun:rootbeerFresh:+'
     implementation 'com.github.yadav-rahul:TastyToast:0.1.1'
     implementation 'org.conscrypt:conscrypt-android:2.5.3'
-    implementation 'com.github.SNIPER754186:libv2ray-release:1.0.9'
+    implementation 'com.github.SNIPER754186:libv2ray-release:1.0.11'
 }
 
 
