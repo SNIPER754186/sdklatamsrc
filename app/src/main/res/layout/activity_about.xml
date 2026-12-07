@@ -1,0 +1,318 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:sweet="http://schemas.android.com/apk/res-auto"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+ 	android:fitsSystemWindows="true"
+	android:orientation="vertical" >
+
+	<com.google.android.material.appbar.AppBarLayout
+		android:id="@+id/bar_main"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+
+		<androidx.appcompat.widget.Toolbar
+			android:id="@+id/toolbar"
+			android:layout_width="match_parent"
+			android:layout_height="?attr/actionBarSize"
+			android:background="?colorPrimary"
+			android:theme="@style/ToolbarTheme"
+			  />
+
+	</com.google.android.material.appbar.AppBarLayout>
+
+	<ScrollView
+		android:layout_width="match_parent"
+		android:layout_height="match_parent" >
+
+		<LinearLayout
+			android:layout_width="fill_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:padding="10dip" >
+
+			<androidx.cardview.widget.CardView
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				app:cardCornerRadius="2.0dip"
+				sweet:cardBackgroundColor="@color/colorAccent"
+				app:cardElevation="2.0dip"
+				app:cardUseCompatPadding="true" >
+
+				<LinearLayout
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					android:paddingBottom="10dip"
+					android:paddingTop="10dip" >
+
+					<LinearLayout
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginBottom="10dip"
+						android:layout_marginTop="10dip"
+						android:gravity="center_vertical"
+						android:minHeight="50dp"
+						android:orientation="horizontal"
+						android:paddingLeft="5dp"
+						android:paddingRight="5dp" >
+
+						<View
+							android:layout_width="15dp"
+							android:layout_height="wrap_content" />
+
+						<ImageView
+							android:layout_width="50dp"
+							android:layout_height="50dp"
+							android:src="@drawable/ic_launcher" />
+
+						<View
+							android:layout_width="15dp"
+							android:layout_height="wrap_content" />
+
+						<LinearLayout
+							android:layout_width="fill_parent"
+							android:layout_height="wrap_content"
+							android:orientation="vertical" >
+
+							<TextView
+								android:textColor="#ffffff"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:text="@string/app_name"
+								android:textStyle="bold" />
+
+							<TextView
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:autoLink="web"
+								android:text="https://netfreemexico.com"
+								android:textColor="#ffffff" />
+						</LinearLayout>
+					</LinearLayout>
+
+					<LinearLayout
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:clickable="true"
+						android:gravity="center_vertical"
+						android:minHeight="50dp"
+						android:orientation="horizontal"
+						android:paddingLeft="5dp"
+						android:paddingRight="5dp" >
+
+						<View
+							android:layout_width="20dp"
+							android:layout_height="wrap_content" />
+
+						<ImageButton
+							android:layout_width="40dp"
+							android:layout_height="40dp"
+							android:background="@drawable/ic_acerca"
+ 							 />
+
+						<View
+							android:layout_width="20dp"
+							android:layout_height="wrap_content" />
+
+						<LinearLayout
+							android:layout_width="fill_parent"
+							android:layout_height="wrap_content"
+							android:orientation="vertical" >
+
+							<TextView
+								android:textColor="#ffffff"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:text="Version"
+								/>
+
+							<TextView
+								android:id="@+id/appVersion"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:textColor="#ffffff" />
+						</LinearLayout>
+					</LinearLayout>
+
+				</LinearLayout>
+			</androidx.cardview.widget.CardView>
+
+			<View
+				android:layout_width="0.0dip"
+				android:layout_height="10dp" />
+
+			<androidx.cardview.widget.CardView
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:visibility="visible"
+				app:cardCornerRadius="2.0dip"
+				app:cardElevation="2.0dip"
+				sweet:cardBackgroundColor="@color/colorAccent"
+				app:cardUseCompatPadding="true" >
+
+				<LinearLayout
+					android:layout_width="fill_parent"
+					android:id="@+id/credits"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					android:paddingBottom="10dp"
+					android:paddingTop="10dp" >
+
+					<TextView
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginBottom="10dp"
+						android:layout_marginLeft="15dp"
+						android:text="Desarrollo"
+						android:textColor="#ffffff"
+						android:textStyle="bold" />
+
+					<LinearLayout
+						android:id="@+id/developer"
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:background="?selectableItemBackground"
+						android:clickable="true"
+						android:gravity="center_vertical"
+						android:minHeight="50dp"
+						android:orientation="horizontal"
+						android:paddingLeft="5dp"
+						android:paddingRight="5dp" >
+
+						<View
+							android:layout_width="20dp"
+							android:layout_height="wrap_content" />
+
+						<ImageButton
+							android:layout_width="40dp"
+							android:layout_height="40dp"
+							android:background="@android:color/transparent"
+							android:tint="#ffffff"
+							app:srcCompat="@drawable/ic_person" />
+
+						<View
+							android:layout_width="20dp"
+							android:layout_height="wrap_content" />
+
+						<LinearLayout
+							android:layout_width="fill_parent"
+							android:layout_height="wrap_content"
+							android:orientation="vertical" >
+
+
+							<TextView
+								android:textColor="#ffffff"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:text="El Mandarin Sniff"
+								/>
+
+							<TextView
+								android:textColor="#ffffff"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+ 								android:text="https://t.me/gatesccn"
+								/>
+						</LinearLayout>
+					</LinearLayout>
+				</LinearLayout>
+			</androidx.cardview.widget.CardView>
+
+			<View
+				android:layout_width="0.0dip"
+				android:layout_height="10dp" />
+
+			<androidx.cardview.widget.CardView
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:visibility="visible"
+				app:cardCornerRadius="2.0dip"
+				app:cardElevation="2.0dip"
+				sweet:cardBackgroundColor="@color/colorAccent"
+				app:cardUseCompatPadding="true" >
+
+				<LinearLayout
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical"
+					android:paddingBottom="10dp"
+					android:paddingTop="10dp" >
+
+					<TextView
+						android:textColor="#ffffff"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginBottom="10dp"
+						android:layout_marginLeft="15dp"
+						android:text="Helpers"
+						android:textStyle="bold" />
+
+					<LinearLayout
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:background="?selectableItemBackground"
+						android:gravity="center_vertical"
+						android:minHeight="50dp"
+						android:orientation="horizontal"
+						android:paddingLeft="5dp"
+						android:paddingRight="5dp" >
+
+						<View
+							android:layout_width="20dp"
+							android:layout_height="wrap_content" />
+
+						<ImageButton
+							android:layout_width="40dp"
+							android:layout_height="40dp"
+							android:background="@android:color/transparent"
+							android:tint="#ffffff"
+							app:srcCompat="@drawable/ic_person" />
+
+						<View
+							android:layout_width="20dp"
+							android:layout_height="wrap_content" />
+
+
+
+						<LinearLayout
+							android:layout_width="fill_parent"
+							android:layout_height="wrap_content"
+							android:orientation="vertical" >
+
+							<TextView
+								android:textColor="#ffffff"
+								android:layout_width="wrap_content"
+								android:onClick="whatsapphome"
+								android:layout_height="wrap_content"
+								android:text="The Godfather"
+								/>
+
+
+						</LinearLayout>
+
+
+					</LinearLayout>
+
+				</LinearLayout>
+			</androidx.cardview.widget.CardView>
+			<com.google.android.gms.ads.AdView
+				xmlns:ads="http://schemas.android.com/apk/res-auto"
+				android:layout_gravity="center"
+				android:id="@+id/adBannerSecondView"
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="5.0dip"
+				android:layout_alignParentBottom="true"
+				android:layout_centerHorizontal="true"
+				ads:adSize="SMART_BANNER"
+				ads:adUnitId="@string/admobBannerads"/>
+
+			<View
+				android:layout_width="0.0dip"
+				android:layout_height="15dp" />
+
+		</LinearLayout>
+	</ScrollView>
+
+</LinearLayout>

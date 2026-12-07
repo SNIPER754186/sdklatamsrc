@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:ads="http://schemas.android.com/tools"
+	android:orientation="vertical"
+	android:background="@null"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+	<RelativeLayout
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content">
+	<ImageView
+		android:id="@+id/fundodoapp"
+		android:layout_width="match_parent"
+ 		android:layout_height="match_parent"
+		android:scaleType="centerCrop"/>
+		<LinearLayout
+			android:id="@+id/activity_mainLinearLayout"
+			android:layout_width="fill_parent"
+			android:layout_height="fill_parent"
+			android:orientation="vertical"
+			android:gravity="bottom|center">
+
+			<LinearLayout
+				android:layout_gravity="center"
+				android:gravity="center"
+				android:orientation="horizontal"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				>
+
+				<ImageView
+					android:layout_width="80dp"
+					android:onClick="checkUser1"
+					android:layout_height="80dp"
+					android:background="@drawable/logoa">
+
+				</ImageView>
+
+
+
+			</LinearLayout>
+
+			<LinearLayout
+				android:orientation="horizontal"
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="@dimen/padd_10">
+
+				<LinearLayout
+					android:gravity="start|center"
+					android:background="@drawable/gris"
+					android:paddingLeft="20.0dip"
+					android:paddingRight="10.0dip"
+					android:visibility="visible"
+					android:onClick="updatemandarin"
+
+					android:layout_width="wrap_content"
+					android:layout_height="40.0dip"
+					android:layout_marginLeft="-15.0dip"
+					android:layout_marginRight="0.0dip">
+
+					<TextView
+						android:theme="@style/TemaDrawer"
+						android:textStyle="bold"
+						android:textColor="#ffffffff"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginRight="5.0dip"
+						android:text="ACTUALIZAR"
+ 						android:fontFamily="@font/good"/>
+
+					<ImageView
+						android:layout_width="25.0dip"
+						android:layout_height="25.0dip"
+						android:src="@drawable/update"
+						android:tint="#ffffffff"
+						android:layout_alignParentRight="true"
+						android:layout_centerVertical="true"
+						 />
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:gravity="end"
+					android:orientation="vertical"
+					android:layout_width="fill_parent"
+					android:layout_height="fill_parent"
+					android:layout_marginEnd="@dimen/padd_10">
+
+					<TextView
+						android:textSize="12.0dip"
+						android:textStyle="bold"
+						android:textColor="#ffebebeb"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="0.0dip"
+						android:text="Operador Movil"/>
+
+					<TextView
+						android:textSize="14.0dip"
+						android:textStyle="bold"
+						android:textColor="#0B9078"
+						android:id="@+id/operador"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginBottom="0.0dip"
+						android:text="Esperando.."/>
+
+				</LinearLayout>
+
+			</LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			<LinearLayout
+				android:orientation="vertical"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:padding="10dp"
+				android:id="@+id/bajomandarin1"
+				android:gravity="center"
+				android:background="@drawable/bg_body">
+
+				<LinearLayout
+					android:gravity="center"
+					android:orientation="vertical"
+ 					android:layout_width="fill_parent"
+					android:layout_height="90.0dip">
+
+					<LinearLayout
+						android:orientation="horizontal"
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="0.0dip">
+
+						<RelativeLayout
+							android:background="@drawable/gris"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginLeft="30.0dip"
+							android:layout_marginRight="10.0dip"
+							android:layout_marginBottom="0.0dip"
+							android:layout_weight="1.0"
+							ads:cardCornerRadius="10.0dip"
+							ads:cardElevation="10.0dip">
+
+							<LinearLayout
+								android:gravity="center_horizontal"
+								android:orientation="vertical"
+								android:layout_width="fill_parent"
+								android:layout_height="wrap_content"
+								android:layout_marginTop="5.0dip"
+								android:layout_marginBottom="5.0dip"
+								android:layout_marginStart="5.0dip"
+								android:layout_marginEnd="5.0dip">
+
+								<TextView
+									android:textSize="10.0dip"
+									android:textStyle="bold"
+									android:textColor="#ffffffff"
+									android:gravity="center_horizontal"
+									android:autoLink="web"
+									android:layout_width="wrap_content"
+									android:layout_height="wrap_content"
+									android:layout_marginTop="0.0dip"
+									android:layout_marginBottom="0.0dip"
+									android:text="E N V I A D O"/>
+
+								<ImageView
+									android:background="@drawable/linea"
+									android:layout_width="fill_parent"
+									android:layout_height="1.0dip"
+									android:layout_marginTop="6.0dip"
+									android:layout_marginBottom="2.0dip"
+									ads:tint="#ffffffff"/>
+
+								<LinearLayout
+									android:gravity="center_horizontal"
+									android:orientation="horizontal"
+									android:layout_width="fill_parent"
+									android:layout_height="wrap_content">
+
+									<ImageView
+										android:visibility="gone"
+										android:layout_width="fill_parent"
+										android:layout_height="25.0dip"
+										android:layout_marginBottom="0.0dip"
+										android:src="@drawable/upload"
+										ads:tint="#ffffffff"/>
+
+									<pl.droidsonroids.gif.GifImageView
+										android:id="@+id/nubep"
+										android:visibility="gone"
+										android:layout_width="50.0dip"
+										android:layout_height="30.0dip"
+										android:src="@drawable/nubeu"/>
+
+									<pl.droidsonroids.gif.GifImageView
+										android:id="@+id/nubenup"
+										android:layout_width="50.0dip"
+										android:layout_height="30.0dip"
+										android:src="@drawable/nubenull"/>
+
+									<LinearLayout
+										android:gravity="center"
+										android:orientation="horizontal"
+										android:layout_width="wrap_content"
+										android:layout_height="fill_parent">
+
+										<TextView
+											android:textSize="13.0dip"
+											android:textStyle="bold"
+											android:textColor="#ffffffff"
+											android:id="@+id/bytes_out"
+											android:layout_width="wrap_content"
+											android:layout_height="wrap_content"
+											android:layout_marginLeft="5.0dip"
+											android:layout_marginRight="5.0dip"
+											android:text="0B"/>
+
+									</LinearLayout>
+
+								</LinearLayout>
+
+							</LinearLayout>
+
+						</RelativeLayout>
+
+						<RelativeLayout
+							android:background="@drawable/gris"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginLeft="10.0dip"
+							android:layout_marginRight="30.0dip"
+							android:layout_marginBottom="0.0dip"
+							android:layout_weight="1.0"
+							ads:cardCornerRadius="10.0dip"
+							ads:cardElevation="10.0dip">
+
+							<LinearLayout
+								android:gravity="center_horizontal"
+								android:orientation="vertical"
+								android:layout_width="fill_parent"
+								android:layout_height="wrap_content"
+								android:layout_marginTop="5.0dip"
+								android:layout_marginBottom="5.0dip"
+								android:layout_marginStart="5.0dip"
+								android:layout_marginEnd="5.0dip">
+
+								<TextView
+									android:textSize="10.0dip"
+									android:textStyle="bold"
+									android:textColor="#ffffffff"
+									android:gravity="center_horizontal"
+									android:autoLink="web"
+									android:layout_width="wrap_content"
+									android:layout_height="wrap_content"
+									android:layout_marginTop="0.0dip"
+									android:layout_marginBottom="0.0dip"
+									android:text="R E C I B I D O"/>
+
+								<ImageView
+									android:background="@drawable/linea"
+									android:layout_width="fill_parent"
+									android:layout_height="1.0dip"
+									android:layout_marginTop="6.0dip"
+									android:layout_marginBottom="2.0dip"
+									ads:tint="#ffffffff"/>
+
+								<LinearLayout
+									android:gravity="center_horizontal"
+									android:orientation="horizontal"
+									android:layout_width="fill_parent"
+									android:layout_height="wrap_content">
+
+									<ImageView
+										android:visibility="gone"
+										android:layout_width="fill_parent"
+										android:layout_height="25.0dip"
+										android:layout_marginBottom="0.0dip"
+										android:src="@drawable/down"
+										ads:tint="#ffffffff"/>
+
+									<pl.droidsonroids.gif.GifImageView
+										android:id="@+id/nubed"
+										android:visibility="gone"
+										android:layout_width="50.0dip"
+										android:layout_height="30.0dip"
+										android:src="@drawable/nubed"/>
+
+									<pl.droidsonroids.gif.GifImageView
+										android:id="@+id/nubenud"
+										android:layout_width="50.0dip"
+										android:layout_height="30.0dip"
+										android:src="@drawable/nubenull"/>
+
+									<LinearLayout
+										android:gravity="center"
+										android:orientation="horizontal"
+										android:layout_width="wrap_content"
+										android:layout_height="fill_parent">
+
+										<TextView
+											android:textSize="13.0dip"
+											android:textStyle="bold"
+											android:textColor="#ffffffff"
+											android:id="@+id/bytes_in"
+											android:layout_width="wrap_content"
+											android:layout_height="wrap_content"
+											android:layout_marginLeft="5.0dip"
+											android:text="0B"/>
+
+									</LinearLayout>
+
+								</LinearLayout>
+
+							</LinearLayout>
+
+						</RelativeLayout>
+
+					</LinearLayout>
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:orientation="vertical"
+					android:background="@drawable/background_rounded1"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:paddingTop="10dp">
+
+					<RelativeLayout
+						android:gravity="center"
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+
+						android:layout_marginBottom="0.0dip"
+						android:layout_weight="1.0">
+
+						<LinearLayout
+							android:gravity="center"
+							android:orientation="vertical"
+							android:layout_width="fill_parent"
+							android:layout_height="110.0dip">
+
+							<LinearLayout
+								android:gravity="center"
+								android:orientation="vertical"
+								android:layout_width="fill_parent"
+								android:layout_height="wrap_content"
+								android:layout_marginLeft="10.0dip"
+								android:layout_marginTop="10.0dip"
+								android:layout_marginRight="10.0dip"
+								android:layout_marginBottom="0.0dip"
+								app:cardCornerRadius="10.0dip"
+								app:cardElevation="10.0dip">
+
+
+
+
+
+								<RelativeLayout
+									android:orientation="horizontal"
+									android:layout_width="120.0dip"
+									android:layout_height="20.0dip"
+									android:gravity="center">
+
+									<TextView
+										android:theme="@style/TemaDrawer"
+										android:textStyle="bold"
+										android:textColor="#FFFF0000"
+										android:gravity="center"
+										android:id="@+id/mtds"
+										android:layout_width="wrap_content"
+										android:layout_height="wrap_content"
+ 										android:fontFamily="@font/good"/>
+
+								</RelativeLayout>
+
+
+
+
+
+
+								<LinearLayout
+									android:gravity="center"
+									android:background="#00000000"
+									android:layout_width="fill_parent"
+									android:layout_height="wrap_content"
+									android:layout_marginTop="0.0dip">
+
+									<LinearLayout
+										android:orientation="horizontal"
+ 										android:layout_width="fill_parent"
+										android:layout_height="51.0dip"
+										android:layout_marginLeft="5.0dip"
+										android:layout_marginTop="10.0dip"
+										android:layout_marginRight="5.0dip">
+
+										<LinearLayout
+											android:id="@+id/layout_mainservers"
+											android:layout_height="match_parent"
+											android:layout_width="match_parent">
+
+											<include
+												layout="@layout/servers_item2" />
+
+										</LinearLayout>
+
+									</LinearLayout>
+								</LinearLayout>
+
+							</LinearLayout>
+
+							<RelativeLayout
+								android:orientation="horizontal"
+								android:layout_width="120.0dip"
+								android:layout_height="20.0dip"
+								android:background="@drawable/backgroundowncheckuser"
+								android:layout_marginLeft="90dp"
+								android:gravity="center">
+
+								<TextView
+									android:theme="@style/TemaDrawer"
+									android:textStyle="bold"
+									android:textColor="#FF03D1E2"
+									android:gravity="center"
+									android:layout_width="wrap_content"
+									android:layout_height="wrap_content"
+									android:fontFamily="@font/good"
+									android:id="@+id/textonline"
+									android:text="User Activos"/>
+
+							</RelativeLayout>
+
+							<RelativeLayout
+								android:orientation="horizontal"
+								android:layout_width="120.0dip"
+								android:background="@drawable/backgroundowncheckuser"
+								android:layout_height="20.0dip"
+								android:layout_marginBottom="28.0dip"
+								android:layout_marginRight="70dp"
+								android:layout_marginTop="-20dp"
+								android:gravity="center">
+
+								<TextView
+									android:theme="@style/TemaDrawer"
+									android:textStyle="bold"
+									android:textColor="#FFFF0000"
+									android:gravity="center"
+									android:id="@+id/monsour_stats"
+									android:layout_width="wrap_content"
+									android:layout_height="wrap_content"
+									android:text="Desconectado"
+									android:fontFamily="@font/good"/>
+
+							</RelativeLayout>
+
+						</LinearLayout>
+
+
+
+					</RelativeLayout>
+
+
+					<LinearLayout
+						android:orientation="vertical"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginLeft="10dp"
+						android:layout_marginRight="10dp"
+						android:background="@drawable/bg_spinner">
+
+						<Spinner
+							android:layout_width="match_parent"
+							android:layout_height="52dp"
+							android:spinnerMode="dialog"
+							android:id="@+id/payloadSpinner"
+							android:visibility="gone"/>
+
+					</LinearLayout>
+
+					<LinearLayout
+						android:layout_height="80dp"
+						android:layout_width="match_parent"
+						android:orientation="horizontal"
+
+						android:gravity="center"
+						android:layout_weight="1.0"
+						android:layout_marginTop="20dp">
+
+						<LinearLayout
+							android:orientation="horizontal"
+							android:layout_width="match_parent"
+							android:onClick="timeaddsmandarin"
+							android:background="@drawable/baackmandarin"
+							android:layout_height="50dp"
+							android:layout_weight="1.0"
+							android:gravity="center">
+
+
+							<ImageView
+ 								android:layout_width="33.0dip"
+								android:layout_height="33.0dip"
+								android:src="@drawable/ads_reloj"
+								android:onClick="timeaddsmandarin"
+								android:layout_marginStart="-15.0dip"
+								ads:tint="@color/white"/>
+
+							<LinearLayout
+								android:gravity="start|center"
+								android:layout_width="90.0dip"
+								android:layout_height="50.0dip">
+								<TextView
+									android:layout_width="wrap_content"
+									android:layout_height="wrap_content"
+									android:text=" Ganar Tiempo"
+									android:textColor="#FFFFFFFF"
+									android:textStyle="bold"
+									android:textSize="18sp"/>
+
+							</LinearLayout>
+
+
+						</LinearLayout>
+
+						<LinearLayout
+							android:orientation="horizontal"
+							android:layout_width="match_parent"
+							android:layout_height="50dp"
+							android:layout_weight="1.0"
+							android:gravity="center">
+
+							<Button
+								android:id="@+id/activity_starterButtonMain"
+								android:layout_width="120dp"
+								android:layout_height="wrap_content"
+								android:background="@drawable/button_blue"
+								android:textColor="#FFFFC211"
+								android:textStyle="bold"
+								android:text="start"/>
+
+						</LinearLayout>
+
+					</LinearLayout>
+
+				</LinearLayout>
+
+			</LinearLayout>
+
+			<LinearLayout
+				android:orientation="horizontal"
+				android:layout_width="match_parent"
+				android:layout_height="53dp"
+				android:id="@+id/bajomandarin"
+				android:gravity="center"
+				android:background="@drawable/bodymandarin">
+
+				<LinearLayout
+					android:orientation="horizontal"
+					android:background="@drawable/gris"
+					android:padding="5.0dip"
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginLeft="30.0dip"
+					android:layout_marginTop="0.0dip"
+					android:layout_marginRight="30.0dip"
+					android:layout_marginBottom="10.0dip">
+
+					<LinearLayout
+						android:gravity="end"
+						android:orientation="vertical"
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginLeft="10.0dip"
+						android:layout_weight="1.0"
+						android:layout_marginEnd="5.0dip">
+
+						<TextView
+							android:textSize="11.0dip"
+							android:textColor="#ffbebebe"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginBottom="0.0dip"
+							android:text="Versión Config"/>
+
+						<LinearLayout
+							android:gravity="end"
+							android:orientation="horizontal"
+							android:layout_width="fill_parent"
+							android:layout_height="wrap_content">
+
+							<TextView
+								android:textSize="12.0dip"
+								android:textColor="#ffffffff"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:text="Servers N: "/>
+
+							<TextView
+								android:textSize="12.0dip"
+								android:textColor="#0B9078"
+								android:id="@+id/config_version_info"
+								android:layout_width="wrap_content"
+								android:layout_height="wrap_content"
+								android:layout_marginBottom="0.0dip"
+								android:text="Cargando"/>
+
+						</LinearLayout>
+
+					</LinearLayout>
+
+					<LinearLayout
+						android:gravity="center_vertical"
+						android:layout_width="1.0dip"
+						android:layout_height="fill_parent"
+						android:layout_marginStart="5.0dip"
+						android:layout_marginEnd="5.0dip">
+
+						<ImageView
+							android:background="@drawable/linea"
+							android:layout_width="1.0dip"
+							android:layout_height="20.0dip"
+							ads:tint="#ffffffff"/>
+
+					</LinearLayout>
+
+					<LinearLayout
+						android:gravity="start"
+						android:orientation="vertical"
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginRight="10.0dip"
+						android:layout_weight="1.0"
+						android:layout_marginStart="5.0dip">
+
+						<TextView
+							android:textSize="11.0dip"
+							android:textColor="#ffbebebe"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="Tiempo Restante"/>
+
+
+
+						<TextView
+							android:textSize="12.0dip"
+							android:textColor="#0B9078"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:id="@+id/tvTimeRemaining"
+							android:text="00:00:00"/>
+
+
+					</LinearLayout>
+
+				</LinearLayout>
+
+
+
+			</LinearLayout>
+			<com.google.android.gms.ads.AdView
+				xmlns:ads="http://schemas.android.com/apk/res-auto"
+				android:id="@+id/ad_view_f"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_centerHorizontal="true"
+				android:layout_alignParentBottom="true"
+				android:visibility="visible"
+				ads:adSize="BANNER"
+				ads:adUnitId="@string/admobBannerads"
+				android:layout_gravity="center"
+				android:layout_marginBottom="10dp">
+
+			</com.google.android.gms.ads.AdView>
+			<LinearLayout
+				android:layout_width="wrap_content"
+				android:layout_height="20dp">
+
+			</LinearLayout>
+		</LinearLayout>
+	</RelativeLayout>
+
+
+</LinearLayout>
+

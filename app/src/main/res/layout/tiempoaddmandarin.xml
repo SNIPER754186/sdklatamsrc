@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:orientation="vertical"
+	android:background="@android:color/transparent"
+	android:layout_width="fill_parent"
+	android:gravity="center"
+	android:layout_height="fill_parent"
+	android:layout_gravity="center">
+
+	<RelativeLayout
+		android:id="@+id/background"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginLeft="30.0dip"
+		android:layout_marginRight="30.0dip"
+		android:layout_gravity="center"
+		android:background="@drawable/gris"
+		android:gravity="center">
+
+		<RelativeLayout
+			android:layout_width="match_parent"
+			android:layout_height="30dp"
+			android:background="@drawable/gris"
+			android:paddingBottom="15.0dip"/>
+
+		<RelativeLayout
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content">
+
+			<RelativeLayout
+				android:id="@+id/relativelayout1"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content">
+
+				<View
+					android:layout_width="fill_parent"
+					android:layout_height="90.0dip"
+					android:layout_marginTop="50dp"
+					android:layout_centerVertical="true"/>
+
+				<ImageView
+					android:id="@+id/icon"
+					android:layout_width="45.0dip"
+					android:layout_height="45.0dip"
+					android:layout_centerVertical="true"
+					android:layout_marginTop="30dp"
+					android:layout_centerHorizontal="true"/>
+
+			</RelativeLayout>
+
+			<RelativeLayout
+				android:id="@+id/relativelayout2"
+				android:paddingLeft="12.0dip"
+				android:paddingRight="12.0dip"
+				android:paddingBottom="10.0dip"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_below="@id/relativelayout1">
+
+				<TextView
+					android:textSize="18.0dip"
+					android:textStyle="bold"
+					android:textColor="#FFFFFF"
+					android:gravity="center"
+					android:id="@+id/title"
+					android:paddingLeft="16.0dip"
+					android:paddingRight="16.0dip"
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginBottom="10.0dip"
+					android:textAlignment="center"/>
+
+				<TextView
+					android:textSize="14.0dip"
+					android:textColor="#FFFFFF"
+					android:gravity="center"
+					android:autoLink="web"
+					android:id="@+id/mensajeone"
+					android:paddingLeft="16.0dip"
+					android:paddingRight="16.0dip"
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content"
+					android:layout_below="@+id/title"
+					android:textAlignment="center"
+					android:textStyle="bold"/>
+
+			</RelativeLayout>
+
+			<RelativeLayout
+				android:paddingLeft="12.0dip"
+				android:paddingRight="12.0dip"
+				android:paddingBottom="10.0dip"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:gravity="center"
+				android:layout_gravity="center"
+				android:textAlignment="gravity"
+				android:layout_below="@+id/relativelayout2"
+				android:layout_centerInParent="true"
+				android:padding="15dp">
+
+				<LinearLayout
+					android:orientation="horizontal"
+					android:gravity="center"
+					android:layout_gravity="center"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:id="@+id/positivBtn"
+					android:clickable="true"
+					android:background="@drawable/gris"
+					android:layout_marginLeft="25dp"
+					android:layout_marginRight="25dp">
+
+					<ImageView
+						android:layout_width="25dp"
+						android:layout_height="25dp"
+						android:layout_marginLeft="10dp"
+						android:id="@+id/icontwo"/>
+
+					<TextView
+						android:layout_marginBottom="10.0dip"
+						android:layout_marginLeft="10.0dip"
+						android:layout_marginRight="10.0dip"
+						android:layout_marginTop="10.0dip"
+						android:textAppearance="?android:attr/textAppearanceSmall"
+						android:textStyle="bold"
+						android:textColor="#FFFFFFFF"
+						android:gravity="center"
+						android:layout_gravity="center"
+						android:id="@+id/positivTxt"
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:textAlignment="center"
+						android:text="boton"/>
+
+				</LinearLayout>
+
+			</RelativeLayout>
+
+		</RelativeLayout>
+
+	</RelativeLayout>
+
+</RelativeLayout>
+

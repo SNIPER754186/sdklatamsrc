@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+    
+    <!-- AQUI TAMBIEN ESTUVO gatesccn, DAME VPS :V  -->
+	
+	
+	<!--- Permissions -->
+
+	<uses-permission android:name="android.permission.INTERNET"/>
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+	<uses-permission android:name="android.permission.VIBRATE"/>
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+	<meta-data android:name="google_analytics_default_allow_analytics_storage" android:value="false" />
+
+
+	<!--- Application -->
+		
+    <application
+		android:name="com.latamdex.http.SocksHttpApp"
+		android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme"
+        android:hardwareAccelerated="true"
+        android:extractNativeLibs="true"
+		android:usesCleartextTraffic="true"
+		android:resizeableActivity="true">
+		
+		
+		<!--- Activities -->
+			
+		<activity android:name="com.latamdex.http.LauncherActivity"
+            android:theme="@style/SplashScreenTheme"
+			android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+
+
+
+		<activity android:name="com.latamdex.http.bropro"
+			android:label="@string/app_name"/>
+		<activity android:name="com.latamdex.http.LatamMainActivity"
+			android:label="@string/app_name"/>
+        
+        <activity android:name="com.latamdex.http.servers.ServersActivity"
+			android:parentActivityName="com.latamdex.http.LatamMainActivity"
+			android:label="@string/app_name"/>
+		
+		<activity android:name="com.latamdex.http.activities.ConfigGeralActivity"
+			android:parentActivityName="com.latamdex.http.LatamMainActivity"
+            android:label="@string/settings"/>
+		
+		<activity android:name="com.latamdex.http.activities.ConfigImportFileActivity"
+			android:grantUriPermissions="true"
+			android:parentActivityName="com.latamdex.http.LatamMainActivity"
+			android:label="@string/settings_import"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.VIEW" />
+				<category android:name="android.intent.category.DEFAULT" />
+				<category android:name="android.intent.category.BROWSABLE" />
+				<data android:scheme="file" />
+				<data android:scheme="content" />
+				<data android:mimeType="*/*" />
+				<data android:host="*" />
+				<data android:port="*"
+					tools:ignore="AppLinkUrlError" />
+				<data android:pathPattern=".*.sks"/>
+				<data android:pathPattern=".*..*.sks"/>
+				<data android:pathPattern=".*..*..*.sks"/>
+				<data android:pathPattern=".*..*..*..*.sks"/>
+				<data android:pathPattern=".*..*..*..*..*.sks"/>
+				<data android:pathPattern=".*..*..*..*..*..*.sks"/>
+				<data android:pathPattern=".*..*..*..*..*..*..*.sks"/>
+			</intent-filter>
+		</activity>
+       
+		<activity android:name="com.latamdex.http.activities.ConfigExportFileActivity"
+			android:parentActivityName="com.latamdex.http.LatamMainActivity"
+			android:label="@string/settings_export"/>
+		
+		<activity android:name="com.latamdex.http.activities.AboutActivity"
+			android:parentActivityName="com.latamdex.http.LatamMainActivity"
+            android:label="@string/about"/>
+		
+		<activity android:name="com.latamdex.http.ExceptionActivity"/>
+		
+
+		<!--- Meta Data -->
+
+		
+		<uses-library
+			android:name="org.apache.http.legacy"
+			android:required="false" />
+
+		<!--- Meta Data -->
+        
+        
+        
+        
+        
+        
+        
+
+		<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID"
+			android:value="@string/admobIDads"/>
+		<meta-data android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+			android:value="true" />
+        
+       
+		
+		<service android:name="me.dawson.proxyserver.ui.ProxyService" /> 
+		<activity
+            android:name="me.dawson.proxyserver.ui.ProxySettings"
+            android:parentActivityName="com.latamdex.http.LatamMainActivity"
+            android:label="@string/app_name" /> 
+
+		<!-- corrige bug em Android 9 -->
+		<uses-library
+			android:name="org.apache.http.legacy"
+			android:required="false" />
+	
+		
+    </application>
+
+	
+</manifest>

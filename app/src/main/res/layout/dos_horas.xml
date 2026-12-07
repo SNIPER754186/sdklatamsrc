@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:ads="http://schemas.android.com/apk/res-auto"
+	android:gravity="center_horizontal"
+	android:orientation="vertical"
+	android:layout_width="fill_parent"
+	android:layout_height="fill_parent">
+
+	<LinearLayout
+		android:background="@drawable/grisrenovar"
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		android:layout_margin="35.0dip"
+		app:cardCornerRadius="20.0dip"
+		app:cardElevation="3.0dip">
+
+		<LinearLayout
+			android:orientation="vertical"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content">
+
+			<LinearLayout
+				android:gravity="center"
+				android:orientation="vertical"
+				android:background="@drawable/renovarbg"
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginBottom="10.0dip">
+
+				<LinearLayout
+					android:gravity="center"
+					android:orientation="vertical"
+					android:background="@drawable/renovarbg"
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginBottom="0.0dip">
+
+					<TextView
+						android:textSize="22.0dip"
+						android:textStyle="bold"
+						android:textColor="#ffffffff"
+						android:gravity="center"
+						android:layout_width="fill_parent"
+						android:layout_height="45.0dip"
+						android:layout_marginTop="3.0dip"
+						android:text="Felicidades!!"/>
+
+				</LinearLayout>
+
+				<LinearLayout
+					android:gravity="center"
+					android:background="#00000000"
+					android:layout_width="fill_parent"
+					android:layout_height="fill_parent">
+
+					<ImageView
+						android:background="#ff0e3c41"
+						android:layout_width="fill_parent"
+						android:layout_height="10.0dip"
+						android:adjustViewBounds="true"/>
+
+				</LinearLayout>
+
+			</LinearLayout>
+
+			<LinearLayout
+				android:gravity="center"
+				android:orientation="vertical"
+				android:id="@+id/happLinearLayout1"
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:layout_margin="10.0dip">
+
+				<pl.droidsonroids.gif.GifImageView
+					android:layout_width="180.0dip"
+					android:layout_height="50.0dip"
+					android:layout_marginBottom="10.0dip"
+					android:src="@drawable/team"/>
+
+				<TextView
+					android:textSize="18.0dip"
+					android:textColor="#ffffffff"
+					android:gravity="center"
+					android:autoLink="web"
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content"
+					android:text="Acabas De Añadir Dos Horas A Tu Tiempo Disfruta!!!"/>
+
+			</LinearLayout>
+
+			<RelativeLayout
+				android:gravity="center"
+				android:layout_gravity="center"
+				android:layout_width="fill_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginLeft="10.0dip"
+				android:layout_marginTop="10.0dip"
+				android:layout_marginRight="10.0dip"
+				android:layout_marginBottom="5.0dip">
+
+				<LinearLayout
+					android:gravity="bottom|center"
+					android:orientation="horizontal"
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content">
+
+					<LinearLayout
+						android:gravity="center"
+						android:orientation="horizontal"
+						android:id="@+id/aceptar2"
+						android:background="@drawable/button_blue"
+						android:padding="5.0dip"
+						android:layout_width="fill_parent"
+						android:layout_height="40.0dip"
+						android:layout_marginBottom="10.0dip"
+						app:cardCornerRadius="10.0dip"
+						app:cardElevation="10.0dip">
+
+						<TextView
+							android:textStyle="bold"
+							android:textColor="#ffffffff"
+							android:background="#00000000"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:layout_marginLeft="10.0dip"
+							android:layout_marginRight="10.0dip"
+							android:text="Cerrar"
+							android:layout_alignParentStart="true"/>
+
+					</LinearLayout>
+
+				</LinearLayout>
+
+			</RelativeLayout>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+</LinearLayout>
+

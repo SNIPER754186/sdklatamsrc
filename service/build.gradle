@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
+}
+
+android {
+    compileSdkVersion 36
+    namespace 'com.latamdex.ultrasshservice'
+
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 36
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.0.0'
+    implementation 'net.i2p.crypto:eddsa:0.3.0'
+    implementation 'org.connectbot.jbcrypt:jbcrypt:1.0.0'
+    implementation 'com.github.kimchangyoun:rootbeerFresh:+'
+    implementation 'com.github.yadav-rahul:TastyToast:0.1.1'
+    implementation 'org.conscrypt:conscrypt-android:2.5.3'
+    implementation files('libs/libv2ray.aar')
+}
+
+
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+            }
+        }
+    }
+}
+
+
+
+
+

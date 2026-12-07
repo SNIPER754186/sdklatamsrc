@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<group android:id="@+id/grupo0">
+		
+		
+        	<item
+       		android:id="@+id/update"
+			android:icon="@drawable/ic_cloud_download"
+        	android:title="Actualizacion"/>
+
+
+
+		
+	</group>
+	
+	<group android:id="@+id/grupo1">
+		
+	
+		
+		<item
+			android:id="@+id/hostshare"
+			android:icon="@drawable/ic_wifi"
+			android:title="Compartir internet"/>
+        
+        
+        	
+
+	</group>
+	
+	<group android:id="@+id/grupo2">
+		
+		
+		<item android:id="@+id/grupo_telegram"
+			android:icon="@drawable/telegram_ic"
+			android:title="Grupo Telegram"/>
+		
+
+      
+    </group>
+        
+        <group android:id="@+id/grupo3">
+      
+		
+		
+		<item android:id="@+id/miAbout"
+			android:icon="@drawable/ic_acerca"
+			android:title="Acerca De"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			<item android:id="@+id/miSettings"
+				android:visible="false"
+				android:icon="@drawable/ic_settings"
+				android:title="Configuracion"/>
+
+		</group>
+	
+
+</menu>

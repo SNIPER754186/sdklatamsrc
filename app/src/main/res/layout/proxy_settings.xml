@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:ads="http://schemas.android.com/apk/res-auto"
+	android:orientation="vertical"
+	android:background="@drawable/fondoapp"
+	android:layout_width="fill_parent"
+	android:layout_height="fill_parent">
+
+	<include
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		layout="@layout/toolbar_main"/>
+
+	<LinearLayout
+		android:gravity="center"
+		android:orientation="horizontal"
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="55.0dip"
+		android:layout_weight="1.0">
+
+		<LinearLayout
+			android:gravity="bottom|center"
+			android:background="@drawable/gris2"
+			android:layout_width="148.0dip"
+			android:layout_height="160.0dip"
+			android:layout_marginTop="-20.0dip">
+
+			<ImageView
+				android:gravity="center"
+				android:id="@+id/wifioff"
+				android:layout_width="118.0dip"
+				android:layout_height="120.0dip"
+				android:layout_marginBottom="10.0dip"
+				android:src="@drawable/logoa"/>
+
+			<ImageView
+				android:gravity="center"
+				android:id="@+id/wifion"
+				android:visibility="gone"
+				android:layout_width="118.0dip"
+				android:layout_height="120.0dip"
+				android:layout_marginBottom="10.0dip"
+				android:src="@drawable/ic_launcher"/>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+	<LinearLayout
+		android:orientation="vertical"
+		android:background="#00000000"
+		android:layout_width="fill_parent"
+		android:layout_height="fill_parent"
+		android:layout_marginTop="200.0dip"
+		android:layout_weight="1.0">
+
+		<RelativeLayout
+			android:orientation="vertical"
+			android:background="@drawable/gris2"
+			android:layout_width="fill_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="20.0dip"
+			android:layout_marginStart="20.0dip"
+			android:layout_marginEnd="20.0dip"
+			app:cardCornerRadius="20.0dip"
+			app:cardElevation="3.0dip">
+
+			<LinearLayout
+				android:background="@drawable/gris1"
+				android:padding="5.0dip"
+				android:layout_width="fill_parent"
+				android:layout_height="50.0dip"
+				android:layout_marginTop="10.0dip"
+				android:layout_marginBottom="10.0dip"
+				android:layout_marginStart="10.0dip"
+				android:layout_marginEnd="10.0dip">
+
+				<TextView
+					android:textSize="13.0dip"
+					android:textColor="#ffffffff"
+					android:gravity="center"
+					android:id="@+id/tv_info"
+					android:visibility="visible"
+					android:fontFamily="@font/good"
+					android:layout_width="fill_parent"
+					android:layout_height="fill_parent"
+					android:text="El Wi-Fi Shared esta DESACTIVADO"/>
+
+			</LinearLayout>
+
+			<LinearLayout
+				android:gravity="center"
+				android:background="@drawable/gris1"
+				android:padding="10.0dip"
+				android:layout_width="fill_parent"
+				android:layout_height="80.0dip"
+				android:layout_marginTop="75.0dip"
+				android:layout_marginStart="10.0dip"
+				android:layout_marginEnd="10.0dip">
+
+				<LinearLayout
+					android:orientation="vertical"
+					android:layout_width="fill_parent"
+					android:layout_height="wrap_content">
+
+					<LinearLayout
+						android:orientation="horizontal"
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:layout_margin="5.0dip">
+
+						<TextView
+							android:textStyle="bold"
+							android:textColor="#ffffffff"
+							android:layout_width="wrap_content"
+							android:layout_height="fill_parent"
+							android:text="Nombre de Host:"/>
+
+						<LinearLayout
+							android:orientation="horizontal"
+							android:layout_width="fill_parent"
+							android:layout_height="fill_parent"
+							android:layout_weight="1.0"/>
+
+						<TextView
+							android:textStyle="bold"
+							android:textColor="#FF03E22A"
+							android:autoLink="web"
+							android:id="@+id/ip_layoutx"
+							android:focusable="true"
+							android:clickable="true"
+							android:layout_width="wrap_content"
+							android:layout_height="fill_parent"
+							android:layout_marginLeft="15.0dip"
+							android:text="esperando"
+							android:textIsSelectable="true"/>
+
+					</LinearLayout>
+
+					<LinearLayout
+						android:orientation="horizontal"
+						android:layout_width="fill_parent"
+						android:layout_height="wrap_content"
+						android:layout_margin="5.0dip">
+
+						<TextView
+							android:textStyle="bold"
+							android:textColor="#ffffffff"
+							android:layout_width="wrap_content"
+							android:layout_height="fill_parent"
+							android:text="Puerto Proxy:"
+							android:gravity="center"
+							android:layout_marginTop="-3dp"/>
+
+						<LinearLayout
+							android:orientation="horizontal"
+							android:layout_width="fill_parent"
+							android:layout_height="fill_parent"
+							android:layout_weight="1.0"/>
+
+						<TextView
+							android:textStyle="bold"
+							android:layout_width="wrap_content"
+							android:layout_height="fill_parent"
+							android:layout_marginLeft="15.0dip"
+							android:text="8080"
+							android:id="@+id/textport"
+							android:gravity="center"
+							android:layout_marginTop="-3dp"
+							android:textColor="#0B9078"/>
+
+					</LinearLayout>
+
+				</LinearLayout>
+
+			</LinearLayout>
+
+			<LinearLayout
+				android:gravity="center"
+				android:orientation="horizontal"
+				android:layout_width="fill_parent"
+				android:layout_height="50.0dip"
+				android:layout_marginTop="166.0dip"
+				android:layout_marginBottom="15.0dip">
+
+				<ToggleButton
+					android:textColor="#ffffffff"
+					android:id="@+id/cb_enable"
+					android:background="@drawable/toogle_option"
+					android:layout_width="110.0dip"
+					android:layout_height="50.0dip"
+					android:layout_marginRight="10.0dip"
+					android:textOn="  "
+					android:textOff="  "
+					android:text="ToggleButton"/>
+
+			</LinearLayout>
+
+		</RelativeLayout>
+
+		<com.google.android.gms.ads.AdView
+			xmlns:ads="http://schemas.android.com/apk/res-auto"
+			android:layout_gravity="center"
+			android:id="@+id/addsmew"
+			android:visibility="visible"
+			android:layout_width="fill_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="0.0dip"
+			android:layout_marginBottom="0.0dip"
+			android:layout_alignParentBottom="true"
+			android:layout_centerHorizontal="true"
+			ads:adSize="SMART_BANNER"
+			ads:adUnitId="@string/admobBannerads"/>
+
+		<LinearLayout
+			android:gravity="bottom"
+			android:orientation="vertical"
+			android:layout_width="fill_parent"
+			android:layout_height="fill_parent"
+			android:layout_weight="1.0">
+
+			<LinearLayout
+				android:gravity="bottom"
+				android:orientation="horizontal"
+				android:background="@drawable/gris2"
+				android:layout_width="fill_parent"
+				android:layout_height="100.0dip"
+				android:layout_marginBottom="-20.0dip"
+				android:layout_marginStart="10.0dip"
+				android:layout_marginEnd="10.0dip">
+
+				<Button
+					android:textSize="12.0dip"
+					android:textColor="#0B9078"
+					android:gravity="center"
+					android:layout_gravity="center"
+					android:id="@+id/restart"
+					android:background="@drawable/gris1"
+					android:visibility="visible"
+					android:clickable="true"
+					android:layout_width="220.0dip"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="10.0dip"
+					android:layout_marginBottom="20.0dip"
+					android:text="Reiniciar Wi-Fi"
+					android:layout_weight="1.0"
+					android:layout_marginStart="10.0dip"
+					android:layout_marginEnd="10.0dip"
+					ads:cardCornerRadius="5.0dip"/>
+
+				<Button
+					android:textSize="12.0dip"
+					android:textColor="#FF00BBFF"
+					android:gravity="center"
+					android:layout_gravity="center"
+					android:id="@+id/zonawifi"
+					android:background="@drawable/gris1"
+					android:clickable="true"
+					android:layout_width="220.0dip"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="10.0dip"
+					android:layout_marginBottom="20.0dip"
+					android:text="Activar anclaje"
+					android:layout_weight="1.0"
+					android:layout_marginStart="10.0dip"
+					android:layout_marginEnd="10.0dip"
+					ads:cardCornerRadius="5.0dip"
+					app:rippleColor="#0B9078"/>
+
+			</LinearLayout>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+</RelativeLayout>
+

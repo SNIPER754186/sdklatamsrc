@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppThemeLogin" parent="Theme.AppCompat.DayNight.NoActionBar">
+		<item name="colorAccent">@color/service_color_accent</item>
+		<item name="alertDialogTheme">@style/AppAlertDialogLogin</item>
+
+		<item name="android:textColor">@color/service_color_text</item>
+		<item name="android:textColorHint">@color/service_color_text</item>
+		
+		<item name="buttonTint">@color/service_color_text</item>
+	</style>
+	
+	<!-- Alert Dialog -->
+	<style name="AppAlertDialogLogin"
+        parent="Theme.AppCompat.Light.Dialog.Alert">
+		<item name="colorAccent">@color/service_color_accent</item>
+		<item name="android:textColor">@color/service_color_text</item>
+		<item name="android:textColorHint">@color/service_color_text</item>
+		<item name="buttonTint">@color/service_color_text</item>
+		<item name="android:background">@color/service_color_secondary_bg</item>
+	</style>
+	
+</resources>
