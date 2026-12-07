@@ -140,11 +140,10 @@ public class TunnelManagerThread
             @Override
             public void onConnected() {
                 try {
-                    SkStatus.updateStateString(SkStatus.SSH_CONECTADO, "SSH Connection Established");
+                    SkStatus.updateStateString(SkStatus.SSH_CONECTADO, "Conexión V2Ray establecida");
                     SkStatus.logInfo("<font color='#00adbe'><strong>V2ray Conectado</strong></font>");
                     mConnected = false;
-                    startTunnelVpnService();
-                } catch (Exception ignored)  {
+                } catch (Exception ignored) {
                 }
             }
 
@@ -280,6 +279,9 @@ public class TunnelManagerThread
                     mReconnecting = false;
                 } else {
                     closeSSH();
+                    if (connectivityManager != null && callback != null) {
+                        try { connectivityManager.unregisterNetworkCallback(callback); } catch (Exception ignored) {}
+                    }
                     mRunning = false;
                     mStarting = false;
                     mReconnecting = false;
@@ -319,6 +321,21 @@ public class TunnelManagerThread
                         mRunning = false;
                         mStarting = false;
                         mReconnecting = false;
+                    } else if (isv2raymode()) {
+                        if (v2rayrunning) {
+                            V2Tunnel.StopV2ray(mContext.getApplicationContext());
+                            v2Tunnel = null;
+                            v2rayrunning = false;
+                            if (connectivityManager != null && callback != null) {
+                                try { connectivityManager.unregisterNetworkCallback(callback); } catch (Exception ignored) {}
+                            }
+                        }
+                        if (mConnected) {
+                            stopForwarder();
+                        }
+                        mRunning = false;
+                        mStarting = false;
+                        mReconnecting = false;
                     } else {
                         closeSSH();
                         mRunning = false;
@@ -348,6 +365,12 @@ public class TunnelManagerThread
                             udpTunnel.iniciarUdp();
                             runningatesccn = true;
                         }
+                    } else if (isv2raymode()) {
+                        if (v2Tunnel == null) {
+                            v2Tunnel = new V2Tunnel(mContext);
+                            V2Tunnel.StartV2ray(mContext.getApplicationContext(), "Default", mConfig.getPrivString(Settings.V2RAY_JSON), null);
+                            v2rayrunning = true;
+                        }
                     } else {
                         startClienteSSH();
                     }
@@ -355,7 +378,9 @@ public class TunnelManagerThread
                 }
             } catch (Exception e) {
                 SkStatus.logError("<strong>" + mContext.getString(R.string.state_disconnected) + "</strong>");
-                closeSSH();
+                if (!isudpmode() && !isv2raymode()) {
+                    closeSSH();
+                }
                 try {
                     Thread.sleep(500);
                 } catch (InterruptedException e2) {
@@ -744,8 +769,100 @@ public class TunnelManagerThread
             return;
         }
         mReconnecting = true;
+
+        if (isv2raymode()) {
+            if (v2rayrunning) {
+                V2Tunnel.StopV2ray(mContext.getApplicationContext());
+                v2Tunnel = null;
+                v2rayrunning = false;
+            }
+            if (mConnected) {
+                stopForwarder();
+            }
+            SkStatus.updateStateString(SkStatus.SSH_RECONECTANDO, mContext.getString(R.string.state_reconnecting));
+            try {
+                Thread.sleep(1200);
+            } catch (InterruptedException e) {
+                mReconnecting = false;
+                return;
+            }
+            SkStatus.clearLog();
+            while (!mStopping && !TunnelUtils.isNetworkOnline(mContext)) {
+                SkStatus.updateStateString(SkStatus.SSH_AGUARDANDO_REDE, mContext.getString(R.string.state_nonetwork));
+                SkStatus.logInfo(R.string.state_nonetwork);
+                try {
+                    Thread.sleep(3000);
+                } catch (InterruptedException e2) {
+                    mReconnecting = false;
+                    return;
+                }
+            }
+            if (mStopping) {
+                mReconnecting = false;
+                return;
+            }
+            String v2Json = mConfig.getPrivString(Settings.V2RAY_JSON);
+            if (v2Json == null || v2Json.trim().isEmpty()) {
+                SkStatus.logError("V2Ray JSON vacío");
+                mReconnecting = false;
+                stopAll();
+                return;
+            }
+            SkStatus.updateStateString(SkStatus.SSH_CONECTANDO, mContext.getString(R.string.state_connecting));
+            SkStatus.logInfo("<strong>" + mContext.getString(R.string.state_reconnecting) + " V2Ray...</strong>");
+            mStarting = true;
+            v2Tunnel = new V2Tunnel(mContext);
+            V2Tunnel.StartV2ray(mContext.getApplicationContext(), "Default", v2Json, null);
+            v2rayrunning = true;
+            mStarting = false;
+            mReconnecting = false;
+            return;
+        }
+
+        if (isudpmode()) {
+            if (runningatesccn) {
+                if (udpTunnel != null) udpTunnel.detenerUdp();
+                udpTunnel = null;
+                runningatesccn = false;
+            }
+            if (mConnected) {
+                stopForwarder();
+            }
+            SkStatus.updateStateString(SkStatus.SSH_RECONECTANDO, mContext.getString(R.string.state_reconnecting));
+            try {
+                Thread.sleep(1200);
+            } catch (InterruptedException e) {
+                mReconnecting = false;
+                return;
+            }
+            SkStatus.clearLog();
+            while (!mStopping && !TunnelUtils.isNetworkOnline(mContext)) {
+                SkStatus.updateStateString(SkStatus.SSH_AGUARDANDO_REDE, mContext.getString(R.string.state_nonetwork));
+                SkStatus.logInfo(R.string.state_nonetwork);
+                try {
+                    Thread.sleep(3000);
+                } catch (InterruptedException e2) {
+                    mReconnecting = false;
+                    return;
+                }
+            }
+            if (mStopping) {
+                mReconnecting = false;
+                return;
+            }
+            SkStatus.updateStateString(SkStatus.SSH_CONECTANDO, mContext.getString(R.string.state_connecting));
+            SkStatus.logInfo("<strong>" + mContext.getString(R.string.state_reconnecting) + " UDP...</strong>");
+            mStarting = true;
+            udpTunnel = new UDPTunnel(mContext);
+            udpTunnel.iniciarUdp();
+            runningatesccn = true;
+            mStarting = false;
+            mReconnecting = false;
+            return;
+        }
+
         closeSSH();
-        SkStatus.updateStateString(SkStatus.SSH_RECONECTANDO, "Reconectando..");
+        SkStatus.updateStateString(SkStatus.SSH_RECONECTANDO, mContext.getString(R.string.state_reconnecting));
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -760,12 +877,12 @@ public class TunnelManagerThread
             }
             int sleepTime = 5;
             if (!TunnelUtils.isNetworkOnline(mContext)) {
-                SkStatus.updateStateString(SkStatus.SSH_AGUARDANDO_REDE, "Esperando red ..");
+                SkStatus.updateStateString(SkStatus.SSH_AGUARDANDO_REDE, mContext.getString(R.string.state_nonetwork));
                 SkStatus.logInfo(R.string.state_nonetwork);
             } else {
                 sleepTime = 3;
                 mStarting = true;
-                SkStatus.updateStateString(SkStatus.SSH_RECONECTANDO, "Reconectando..");
+                SkStatus.updateStateString(SkStatus.SSH_RECONECTANDO, mContext.getString(R.string.state_reconnecting));
                 SkStatus.logInfo("<strong>" + mContext.getString(R.string.state_reconnecting) + "</strong>");
                 try {
                     startClienteSSH();
@@ -939,10 +1056,8 @@ public class TunnelManagerThread
             }
             @Override
             public void onLost(Network network) {
-                if (runningatesccn) {
-                    if (isudpmode() || isv2raymode()){
-                        gatesccn();
-                    }
+                if (!mStopping && !mReconnecting && ((isudpmode() && runningatesccn) || (isv2raymode() && v2rayrunning))) {
+                    new Thread(TunnelManagerThread.this::reconnectSSH).start();
                 }
             }
         };

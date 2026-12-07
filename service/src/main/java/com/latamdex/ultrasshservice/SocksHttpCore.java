@@ -67,7 +67,7 @@ public class SocksHttpCore
         // Background message
         CharSequence name = mContext.getString(R.string.channel_name_background);
         NotificationChannel mChannel = new NotificationChannel(SocksHttpService.NOTIFICATION_CHANNEL_BG_ID,
-			name, NotificationManager.IMPORTANCE_MIN);
+			name, NotificationManager.IMPORTANCE_LOW);
 
         mChannel.setDescription(mContext.getString(R.string.channel_description_background));
         mChannel.enableLights(false);

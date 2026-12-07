@@ -37,12 +37,18 @@ public class V2Tunnel {
         V2Utilities.copyAssets(context);
         V2Configs.APPLICATION_ICON = app_icon;
         V2Configs.APPLICATION_NAME = app_name;
-        context.registerReceiver(new BroadcastReceiver() {
+        BroadcastReceiver stateReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context arg0, Intent arg1) {
                 V2Configs.V2RAY_STATE = (V2Configs.V2RAY_STATES) arg1.getExtras().getSerializable("STATE");
             }
-        }, new IntentFilter("V2RAY_CONNECTION_INFO"));
+        };
+        IntentFilter filter = new IntentFilter("V2RAY_CONNECTION_INFO");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.registerReceiver(stateReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            context.registerReceiver(stateReceiver, filter);
+        }
     }
 
     public static void changeConnectionMode(final V2Configs.V2RAY_CONNECTION_MODES connection_mode) {
@@ -109,7 +115,7 @@ public class V2Tunnel {
         }
         check_delay.putExtra("COMMAND", V2Configs.V2RAY_SERVICE_COMMANDS.MEASURE_DELAY);
         context.startService(check_delay);
-        context.registerReceiver(new BroadcastReceiver() {
+        BroadcastReceiver delayReceiver = new BroadcastReceiver() {
             @SuppressLint("SetTextI18n")
             @Override
             public void onReceive(Context arg0, Intent arg1) {
@@ -117,7 +123,13 @@ public class V2Tunnel {
                 tvDelay.setText("connected server delay : " + delay);
                 context.unregisterReceiver(this);
             }
-        }, new IntentFilter("CONNECTED_V2RAY_SERVER_DELAY"));
+        };
+        IntentFilter delayFilter = new IntentFilter("CONNECTED_V2RAY_SERVER_DELAY");
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.registerReceiver(delayReceiver, delayFilter, Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            context.registerReceiver(delayReceiver, delayFilter);
+        }
     }
 
     public static String getV2rayServerDelay(final String config) {

@@ -66,7 +66,7 @@ public class NetSpeedNotification extends IntentService
                 String bytes_in = (dataTransferStats.byteCountToDisplaySize(dataTransferStats.getTotalBytesReceived(), false));
                 String bytes_out = (dataTransferStats.byteCountToDisplaySize(dataTransferStats.getTotalBytesSent(), false));
 
-                String total = "Download: " + bytes_in + "  Upload: " + bytes_out;
+                String total = "Descarga: " + bytes_in + "  Subida: " + bytes_out;
 
                 String download = mDownloadSpeedOutput + mUnits;
                 String upload = mUploadSpeedOutput + mUnits2;
@@ -125,7 +125,7 @@ public class NetSpeedNotification extends IntentService
 
     private void createNotification(NotificationManager mNotifyMgr, String id)
     {
-        NotificationChannel mNotify = new NotificationChannel(id, "Internet Speed Notification", NotificationManager.IMPORTANCE_HIGH);
+        NotificationChannel mNotify = new NotificationChannel(id, "Notificación de velocidad", NotificationManager.IMPORTANCE_HIGH);
         mNotify.setShowBadge(true);
         mNotifyMgr.createNotificationChannel(mNotify);
         // TODO: Implement this method

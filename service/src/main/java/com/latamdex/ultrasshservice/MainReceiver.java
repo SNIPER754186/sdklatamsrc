@@ -29,8 +29,11 @@ public class MainReceiver extends BroadcastReceiver
 			
 			case ACTION_SERVICE_RESTART:
 				Intent restartTunnel = new Intent(SocksHttpService.TUNNEL_SSH_RESTART_SERVICE);
-				LocalBroadcastManager.getInstance(context)
+				boolean handled = LocalBroadcastManager.getInstance(context)
 					.sendBroadcast(restartTunnel);
+				if (!handled) {
+					TunnelManagerHelper.startSocksHttp(context);
+				}
 			break;
 		}
 	}

@@ -258,10 +258,10 @@ public final class V2Core {
     @RequiresApi(api = Build.VERSION_CODES.O)
     private String createNotificationChannelID(final String Application_name) {
         String notification_channel_id = CHANNEL_ID;
-        NotificationChannel notificationChannel = new NotificationChannel(notification_channel_id, "V2ray Service", NotificationManager.IMPORTANCE_HIGH);
+        NotificationChannel notificationChannel = new NotificationChannel(notification_channel_id, "Servicio V2Ray", NotificationManager.IMPORTANCE_LOW);
         notificationChannel.setLightColor(R.color.blue);
         notificationChannel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
-        notificationChannel.setImportance(NotificationManager.IMPORTANCE_NONE);
+        notificationChannel.setImportance(NotificationManager.IMPORTANCE_LOW);
         Objects.requireNonNull(getNotificationManager()).createNotificationChannel(notificationChannel);
         return notification_channel_id;
     }
@@ -295,7 +295,8 @@ public final class V2Core {
         }
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(v2Listener.getService(), notificationChannelID);
         mBuilder.setSmallIcon(R.drawable.ic_cloud_black_24dp)
-                .setContentTitle("Conectado a V2ray")
+                .setContentTitle("Conexión segura (V2Ray)")
+                .setContentText("Servicio V2Ray activo")
                 .setOngoing(true)
                 .setShowWhen(false)
                 .setOnlyAlertOnce(true)

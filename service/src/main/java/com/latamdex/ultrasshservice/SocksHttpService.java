@@ -211,7 +211,7 @@ implements SkStatus.StateListener
 			return TunnelUtils.getLocalIpAddress();
 		}
 		else {
-			return "Indisponivel";
+			return "No disponible";
 		}
 	}
 
@@ -276,7 +276,7 @@ implements SkStatus.StateListener
 	public static final String NOTIFICATION_CHANNEL_USERREQ_ID = "openvpn_userreq";
 
 
-	private String type = "Conexion Directa";
+	private String type = "Conexión Directa";
 	private Notification.Builder mNotifyBuilder = null;
 	private String lastChannel;
 
@@ -284,24 +284,26 @@ implements SkStatus.StateListener
 		SharedPreferences prefs = mPrefs.getPrefsPrivate();
 		int icon = getIconByConnectionStatus(status);
 		int tunnelType = prefs.getInt(Settings.TUNNELTYPE_KEY, Settings.bTUNNEL_TYPE_SSH_DIRECT);
-		if(tunnelType==Settings.bTUNNEL_TYPE_SSH_PROXY){
-			type = "Conexion segura (SSH)  ";
-		}else if(tunnelType==Settings.bTUNNEL_TYPE_SSH_SSL){
-			type = "Conexion segura (SSL) ";
-		}else if(tunnelType==Settings.bTUNNEL_TYPE_PAY_SSL){
-			type = "Conexion segura (SSL + PAY) ";
-		}else if(tunnelType==Settings.bTUNNEL_TYPE_SLOWDNS){
-			type = "Conexion segura  (SSH + SlowDNS) ";
-		}
-		else{
-			type = "Conexion Directa";
+		if (tunnelType == Settings.bTUNNEL_TYPE_SSH_PROXY) {
+			type = "Conexión segura (SSH)";
+		} else if (tunnelType == Settings.bTUNNEL_TYPE_SSH_SSL) {
+			type = "Conexión segura (SSL)";
+		} else if (tunnelType == Settings.bTUNNEL_TYPE_PAY_SSL) {
+			type = "Conexión segura (SSL + PAY)";
+		} else if (tunnelType == Settings.bTUNNEL_TYPE_SLOWDNS) {
+			type = "Conexión segura (SSH + SlowDNS)";
+		} else if (tunnelType == Settings.bTUNNEL_TYPE_UDP) {
+			type = "Conexión segura (UDP)";
+		} else if (tunnelType == Settings.bTUNNEL_TYPE_V2RAY) {
+			type = "Conexión segura (V2Ray)";
+		} else {
+			type = "Conexión Directa";
 		}
 		if (mNotifyBuilder == null) {
 			//mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
 
 			mNotifyBuilder = new Notification.Builder(this)
-
-				.setContentTitle(type/*getString(R.string.app_name)*/)
+				.setContentTitle(type)
 				.setOnlyAlertOnce(true)
 				.setOngoing(true)
 				.setWhen(new Date().getTime());
@@ -321,6 +323,7 @@ implements SkStatus.StateListener
 			priority = PRIORITY_MAX;
 
 		mNotifyBuilder.setSmallIcon(icon);
+		mNotifyBuilder.setContentTitle(type);
 		mNotifyBuilder.setContentText(msg);
 		//mNotifyBuilder.setStyle(bigText);
 		if (status == ConnectionStatus.LEVEL_WAITING_FOR_USER_INPUT) {
@@ -474,7 +477,7 @@ implements SkStatus.StateListener
 		if (mTunnelThread == null)
 			return;
 
-		String channel = NOTIFICATION_CHANNEL_BG_ID;
+		String channel = NOTIFICATION_CHANNEL_NEWSTATUS_ID;
 		if (level.equals(ConnectionStatus.LEVEL_CONNECTED)) {
 		}
 
@@ -546,6 +549,8 @@ implements SkStatus.StateListener
 						public void run() {
 							if (mTunnelManager != null) {
 								mTunnelManager.reconnectSSH();
+							} else {
+								startTunnel();
 							}
 						}
 					}).start();
@@ -567,7 +572,7 @@ implements SkStatus.StateListener
 			NetworkInfo networkInfo = connMgr.getActiveNetworkInfo();
 
 			if (networkInfo == null) {
-				netstatestring = "not connected";
+				netstatestring = "Sin conexión";
 			} else {
 				String subtype = networkInfo.getSubtypeName();
 				if (subtype == null)

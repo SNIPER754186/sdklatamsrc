@@ -29,22 +29,32 @@ public class V2Service extends VpnService implements V2Listener {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        if (intent == null) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         V2Configs.V2RAY_SERVICE_COMMANDS startCommand = (V2Configs.V2RAY_SERVICE_COMMANDS) intent.getSerializableExtra("COMMAND");
+        if (startCommand == null) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         if (startCommand.equals(V2Configs.V2RAY_SERVICE_COMMANDS.START_SERVICE)) {
             v2Config = (V2Config) intent.getSerializableExtra("V2RAY_CONFIG");
             if (v2Config == null) {
-                this.onDestroy();
+                stopSelf();
+                return START_NOT_STICKY;
             }
             if (V2Core.getInstance().isV2rayCoreRunning()) {
                 V2Core.getInstance().stopCore();
             }
+            V2Core.getInstance().setUpListener(this);
             if (V2Core.getInstance().startCore(v2Config)) {
                 Log.e(V2Proxy.class.getSimpleName(), "onStartCommand success => v2ray core started.");
             } else {
-                this.onDestroy();
+                stopSelf();
             }
         } else if (startCommand.equals(V2Configs.V2RAY_SERVICE_COMMANDS.STOP_SERVICE)) {
-            V2Core.getInstance().stopCore();
+            stopAllProcess();
         } else if (startCommand.equals(V2Configs.V2RAY_SERVICE_COMMANDS.MEASURE_DELAY)) {
             new Thread(() -> {
                 Intent sendB = new Intent("CONNECTED_V2RAY_SERVER_DELAY");
@@ -52,30 +62,35 @@ public class V2Service extends VpnService implements V2Listener {
                 sendBroadcast(sendB);
             }, "MEASURE_CONNECTED_V2RAY_SERVER_DELAY").start();
         } else {
-            this.onDestroy();
+            stopSelf();
         }
-        return START_STICKY;
+        return START_NOT_STICKY;
     }
 
     private void stopAllProcess() {
-        stopForeground(true);
+        if (!isRunning) {
+            return;
+        }
         isRunning = false;
+        stopForeground(true);
         if (process != null) {
             process.destroy();
+            process = null;
+        }
+        try {
+            if (mInterface != null) {
+                mInterface.close();
+                mInterface = null;
+            }
+        } catch (Exception e) {
+            // ignored
         }
         V2Core.getInstance().stopCore();
         try {
             stopSelf();
         } catch (Exception e) {
-            //ignore
             Log.e("CANT_STOP", "SELF");
         }
-        try {
-            mInterface.close();
-        } catch (Exception e) {
-            // ignored
-        }
-
     }
 
     private void setup() {

@@ -2,84 +2,82 @@
 <resources>
 
 	<string name="app_name">DEX VPN</string>
-  
-	<string name="attention">Attention</string>
-    <string name="cancel">Cancel</string>
-	<string name="ok">Ok</string>
-	<string name="exit">Exit</string>
-	<string name="error_request_permission">You need access to External Storage</string>
-	
-	<string name="importing_settings">Importing Configuration</string>
-	<string name="log_settings_valid">File valid until: %1$s</string>
-	<string name="log_server_banner">Server Message:</string>
-	<string name="log_conection_lost">Connection Lost</string>
-	
-	
-	<string name="start">Connect</string>
-	<string name="stop">Disconnect</string>
-	<string name="reconnect">Reconnect</string>
-	
+
+	<string name="attention">Atención</string>
+	<string name="cancel">Cancelar</string>
+	<string name="ok">Aceptar</string>
+	<string name="exit">Salir</string>
+	<string name="error_request_permission">Se necesita acceso al almacenamiento externo</string>
+
+	<string name="importing_settings">Importando configuración</string>
+	<string name="log_settings_valid">Archivo válido hasta: %1$s</string>
+	<string name="log_server_banner">Mensaje del servidor:</string>
+	<string name="log_conection_lost">Conexión perdida</string>
+
+	<string name="start">Conectar</string>
+	<string name="stop">Desconectar</string>
+	<string name="reconnect">Reconectar</string>
+
 	<string name="stopping_service_ssh" translatable="false">Detenido</string>
 	<string name="starting_service_ssh" translatable="false">Iniciado</string>
-	
-	<string name="title_auth" translatable="false">Authentication</string>
-	<string name="auth_message" translatable="false">Complete with SSH account details</string>
-	<string name="auth_username" translatable="false">Username</string>
-	<string name="password" translatable="false">Password</string>
-	<string name="show_password" translatable="false">Show Password</string>
-	<string name="save_password" translatable="false">Save Password</string>
-	
-	
-	<string name="channel_name_background">Connection statistics</string>
-    <string name="channel_description_background">Ongoing statistics of the established VPN connection</string>
-    <string name="channel_name_status">Connection status change</string>
-    <string name="channel_description_status">Status changes of the SocksHttp connection (Connecting, authenticating,…)</string>
-	<string name="channel_name_userreq">User interaction required</string>
-    <string name="channel_description_userreq">NetFre MX connection requires a user input, e.g. two factor authentification</string>
-	
-	<string name="state_starting">Getting Started</string>
-	<string name="state_connecting">Connecting</string>
-    <string name="state_wait">Waiting for server response</string>
-    <string name="state_auth">Authenticating</string>
-	<string name="state_auth_success">Authenticated</string>
-    <string name="state_get_config">Getting client configuration</string>
-    <string name="state_assign_ip">Assigning IP addresses</string>
-    <string name="state_add_routes">Adding routes</string>
-    <string name="state_connected">VPN service running</string>
-    <string name="state_disconnected">Disconnected</string>
-    <string name="state_reconnecting">Reconnecting</string>
-    <string name="state_stopping">Stopping</string>
-    <string name="state_noprocess">Not running</string>
-    <string name="state_resolve">Resolving host names</string>
-    <string name="state_tcp_connect">Conectando (TCP)</string>
-    <string name="state_auth_failed">Authentication failed</string>
-    <string name="state_nonetwork">Waiting for network</string>
-    <string name="state_waitconnectretry">Waiting %ss seconds between connection attempt</string>
-    <string name="state_auth_pending">Waiting for Autentication</string>
-    <string name="state_user_vpn_password" translatable="false">Waiting for user VPN password</string>
-	<string name="state_user_vpn_permission" translatable="false">Waiting for user permission to use VPN API</string>
-	<string name="state_user_vpn_password_cancelled" translatable="false">VPN password input dialog cancelled</string>
-    <string name="state_user_vpn_permission_cancelled" translatable="false">VPN API permission dialog cancelled</string>
-    <string name="unknown_state">Unknown Status</string>
-	<string name="nought_alwayson_warning"><![CDATA[If you did not get a VPN confirmation dialog, you have \"Always on VPN\" enabled for another app. In that case only that app is allowed to connect to a VPN. Check under Settings-> Networks more .. -> VPNS]]></string>
-	<string name="no_vpn_support_image">Your image does not support the VPNService API, sorry :(</string>
-    <string name="state_proxy_running">Running proxy</string>
-	<string name="state_proxy_inject">Injecting</string>
-	
-	<string name="mobile_info">Running on %3$s %1$s (%2$s), Android %5$s API %4$d</string>
-	<string name="app_mobile_info">Application Version: %1$s %2$s</string>
-	
-	<string name="alert_update_app">Install the latest version</string>
-	<string name="error_settings_expired">Expired File</string>
-	<string name="error_file_settings_invalid">Invalid Configuration</string>
-	<string name="error_file_invalid">Invalid File</string>
-	<string name="error_internet_off">Please connect to the internet</string>
-	<string name="error_empty_payload">The payload cannot be empty</string>
-	<string name="error_empty_settings">Configure correctly to start</string>
-	<string name="error_proxy_invalid">Invalid Proxy</string>
-	<string name="error_server_ip_invalid">Invalid Server / IP</string>
-	<string name="error_root_detected">Locked configuration for devices with root access</string>
-	<string name="error_vpn_sniffer_detected">Another running VPN application has been detected, stop it before</string>
-	<string name="error_save_settings">Couldnt Save Configuration</string>
-	
+
+	<string name="title_auth" translatable="false">Autenticación</string>
+	<string name="auth_message" translatable="false">Completa los datos de la cuenta SSH</string>
+	<string name="auth_username" translatable="false">Usuario</string>
+	<string name="password" translatable="false">Contraseña</string>
+	<string name="show_password" translatable="false">Mostrar contraseña</string>
+	<string name="save_password" translatable="false">Guardar contraseña</string>
+
+	<string name="channel_name_background">Estadísticas de conexión</string>
+	<string name="channel_description_background">Estadísticas en curso de la conexión VPN establecida</string>
+	<string name="channel_name_status">Cambio de estado de conexión</string>
+	<string name="channel_description_status">Cambios de estado del servicio VPN (Conectando, autenticando...)</string>
+	<string name="channel_name_userreq">Interacción requerida</string>
+	<string name="channel_description_userreq">La conexión VPN requiere confirmación o datos del usuario</string>
+
+	<string name="state_starting">Iniciando</string>
+	<string name="state_connecting">Conectando</string>
+	<string name="state_wait">Esperando respuesta del servidor</string>
+	<string name="state_auth">Autenticando</string>
+	<string name="state_auth_success">Autenticado</string>
+	<string name="state_get_config">Obteniendo configuración del cliente</string>
+	<string name="state_assign_ip">Asignando direcciones IP</string>
+	<string name="state_add_routes">Agregando rutas</string>
+	<string name="state_connected">Servicio VPN en ejecución</string>
+	<string name="state_disconnected">Desconectado</string>
+	<string name="state_reconnecting">Reconectando</string>
+	<string name="state_stopping">Deteniendo</string>
+	<string name="state_noprocess">Sin ejecución</string>
+	<string name="state_resolve">Resolviendo nombres de host</string>
+	<string name="state_tcp_connect">Conectando (TCP)</string>
+	<string name="state_auth_failed">Autenticación fallida</string>
+	<string name="state_nonetwork">Esperando red</string>
+	<string name="state_waitconnectretry">Esperando %ss segundos entre intentos de conexión</string>
+	<string name="state_auth_pending">Esperando autenticación</string>
+	<string name="state_user_vpn_password" translatable="false">Esperando contraseña de VPN</string>
+	<string name="state_user_vpn_permission" translatable="false">Esperando permiso de VPN</string>
+	<string name="state_user_vpn_password_cancelled" translatable="false">Ingreso de contraseña VPN cancelado</string>
+	<string name="state_user_vpn_permission_cancelled" translatable="false">Permiso de VPN cancelado</string>
+	<string name="unknown_state">Estado desconocido</string>
+	<string name="nought_alwayson_warning"><![CDATA[Si no apareció el diálogo de confirmación VPN, tienes \"VPN siempre activa\" habilitada en otra app. Revisa Configuración -> Redes -> VPN.]]></string>
+	<string name="no_vpn_support_image">Tu dispositivo no es compatible con la API VPNService</string>
+	<string name="state_proxy_running">Proxy en ejecución</string>
+	<string name="state_proxy_inject">Inyectando</string>
+
+	<string name="mobile_info">Ejecutando en %3$s %1$s (%2$s), Android %5$s API %4$d</string>
+	<string name="app_mobile_info">Versión de la app: %1$s %2$s</string>
+
+	<string name="alert_update_app">Instala la última versión</string>
+	<string name="error_settings_expired">Archivo expirado</string>
+	<string name="error_file_settings_invalid">Configuración inválida</string>
+	<string name="error_file_invalid">Archivo inválido</string>
+	<string name="error_internet_off">Por favor, conéctate a internet</string>
+	<string name="error_empty_payload">El payload no puede estar vacío</string>
+	<string name="error_empty_settings">Configura correctamente para comenzar</string>
+	<string name="error_proxy_invalid">Proxy inválido</string>
+	<string name="error_server_ip_invalid">Servidor / IP inválido</string>
+	<string name="error_root_detected">Configuración bloqueada en dispositivos con acceso root</string>
+	<string name="error_vpn_sniffer_detected">Se detectó otra aplicación VPN en ejecución, deténla primero</string>
+	<string name="error_save_settings">No se pudo guardar la configuración</string>
+
 </resources>

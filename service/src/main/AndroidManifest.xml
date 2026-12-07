@@ -101,9 +101,10 @@
 
 
         <service
-            android:name="com.slipkprojects.ultrasshservice.V2Service"
+            android:name="com.latamdex.ultrasshservice.v2.V2Service"
             android:exported="false"
             android:label="@string/app_name"
+            android:foregroundServiceType="specialUse"
             android:permission="android.permission.BIND_VPN_SERVICE"
             android:process=":RunSoLibV2RayDaemon">
             <intent-filter>
@@ -112,11 +113,20 @@
             <meta-data
                 android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON"
                 android:value="true" />
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="vpn" />
         </service>
 
 
         <service
-            android:name="com.slipkprojects.ultrasshservice.tunnel.V2Proxy"
+            android:name="com.latamdex.ultrasshservice.tunnel.V2Proxy"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:process=":RunSoLibV2RayDaemon" />
+
+        <service
+            android:name="com.latamdex.ultrasshservice.v2.V2Proxy"
             android:exported="false"
             android:label="@string/app_name"
             android:process=":RunSoLibV2RayDaemon" />
