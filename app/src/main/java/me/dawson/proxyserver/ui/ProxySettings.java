@@ -1,4 +1,3 @@
-/*WifiShare By JotchuaStudiosOfficial*/
 package me.dawson.proxyserver.ui;
 
 import android.Manifest;

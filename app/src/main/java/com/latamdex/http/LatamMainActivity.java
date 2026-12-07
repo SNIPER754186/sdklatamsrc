@@ -1174,14 +1174,6 @@ public void onUserEarnedReward(RewardItem rewardItem) {
 		setContentView(R.layout.activity_main_drawer);
 		toolbar_main = (Toolbar) findViewById(R.id.toolbar_main);
 
-        /*boolean muestra = getValuePreference(getApplicationContext());
-		
-       if(muestra){
-			Intent myIntent = new Intent(PandaxMainActivity.this, MyIntro.class);
-			startActivity(myIntent);
-			saveValuePreference(getApplicationContext(), false);
-		} */
-
 		mDrawerPanel.setDrawer(toolbar_main);
 		setSupportActionBar(toolbar_main);
 
