@@ -24,6 +24,5 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "DEX VPN"
 
 include(":service", ":app")
