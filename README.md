@@ -25,7 +25,7 @@ Importa la librería compilada desde JitPack (o usa el módulo local `:service` 
 ```kotlin
 dependencies {
     // En producción (JitPack)
-    implementation("com.github.SNIPER754186:sdklatamsrc:1.0.4")
+    implementation("com.github.SNIPER754186:sdklatamsrc:tag")
 
     // En desarrollo local (alternativa)
     // implementation(project(":service"))
